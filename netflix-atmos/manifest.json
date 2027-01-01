@@ -1,9 +1,18 @@
 {
   "manifest_version": 3,
   "name": "Atmosphere",
-  "version": "0.4.0",
+  "version": "0.4.2",
   "description": "Dolby audio in Safari: Atmos on Netflix and Disney+ (plus 4K/HDR on Disney+), Dolby 5.1 on YouTube, and switches Safari into Atmos mode.",
   "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "spatial-content.js"
+      ],
+      "run_at": "document_start"
+    },
     {
       "matches": [
         "https://www.netflix.com/*"
@@ -36,6 +45,14 @@
     }
   ],
   "web_accessible_resources": [
+    {
+      "resources": [
+        "spatial-capabilities.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    },
     {
       "resources": [
         "dec3.js",
@@ -97,6 +114,7 @@
     "service_worker": "background.js"
   },
   "host_permissions": [
+    "<all_urls>",
     "http://127.0.0.1/*"
   ]
 }
